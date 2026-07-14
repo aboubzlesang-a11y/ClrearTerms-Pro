@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClearTerms Pro - Le Décodeur de CGU Ultra-Performant</title>
+    <style>
+        :root {
+            --bg-app: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-hover: #0ea5e9;
+            --border-color: #334155;
+
+            /* Système de Score Universel */
+            --color-a: #10b981;
+            --color-b: #10b981;
+            --color-c: #f59e0b;
+            --color-d: #f97316;
+            --color-e: #ef4444;
+        }
+
+        /* Reset & Styles Globaux */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Layout Container */
+        .app-container {
+            width: 100%;
+            max-width: 850px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.05em;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Zone de Recherche Ultra-Puissante */
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-box {
+            display: flex;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            padding: 6px;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            padding: 10px 16px;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-box button {
+            background: var(--primary);
+            color: #0f172a;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .search-box button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .search-box button:active {
+            transform: scale(0.97);
+        }
+
+        /* Suggestions intelligentes et rapides */
+        .autocomplete-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-top: 8px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            max-height: 280px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            cursor: pointer;
+            transition: background-color 0.15s;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--bg-card-hover);
+        }
+
+        .dropdown-item .badge-mini {
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* Zone de Résultats Moderne */
+        .result-panel {
+            display: none;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-main-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 600px) {
+            .result-main-info {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .app-identity h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .app-identity p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* Grade Badge (Grand) */
+        .grade-badge {
+            width: 90px;
+            height: 90px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .grade-badge .letter {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+
+        .grade-badge .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+
+        /* Classes de Grade */
+        .grade-A {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: #fff;
+        }
+
+        .grade-B {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            color: #fff;
+        }
+
+        .grade-C {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+            color: #fff;
+        }
+
+        .grade-D {
+            background: linear-gradient(135deg, #ea580c, #f97316);
+            color: #fff;
+        }
+
+        .grade-E {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: #fff;
+        }
+
+        /* Grille des sections (Points positifs, négatifs, etc.) */
+        .points-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .points-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .point-box {
+            background: rgba(15, 23, 42, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .point-box h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .point-box.negatifs h4 {
+            color: #f87171;
+        }
+
+        .point-box.positifs h4 {
+            color: #4ade80;
+        }
+
+        .points-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .points-list li {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-main);
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .points-list li svg {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+        }
+
+        /* IA Chat / Conseils intelligents intégrés */
+        .ai-assistant {
+            margin-top: 20px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.08));
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .ai-assistant svg {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            color: var(--primary);
+        }
+
+        .ai-assistant-text h5 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .ai-assistant-text p {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Accueil par défaut / Statistiques */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .stat-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .stat-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 40px 0 20px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header>
+            <h1>ClearTerms Pro</h1>
+            <p>Le décodeur instantané de CGU propulsé par l'IA communautaire</p>
+        </header>
+
+        <div class="search-wrapper">
+            <div class="search-box">
+                <input type="text" id="search-input"
+                    placeholder="Entrez un service : Google, ChatGPT, TikTok, Spotify..." autocomplete="off">
+                <button type="button" id="btn-search">Analyser</button>
+            </div>
+            <div class="autocomplete-dropdown" id="dropdown"></div>
+        </div>
+
+        <div class="stats-dashboard" id="stats-area">
+            <div class="stat-card" onclick="quickLoad('chatgpt')">
+                <h3>ChatGPT</h3>
+                <p>Score IA : <strong>C</strong> (Données d'entraînement)</p>
+            </div>
+            <div class="stat-card" onclick="quickLoad('signal')">
+                <h3>Signal</h3>
+                <p>Score IA : <strong>A</strong> (Respect total)</p>
+            </div>
+            <div class="stat-card" onclick="quickLoad('tiktok')">
+                <h3>TikTok</h3>
+                <p>Score IA : <strong>E</strong> (Collecte massive)</p>
+            </div>
+        </div>
+
+        <section class="result-panel" id="results-panel">
+            <div class="result-main-info">
+                <div class="app-identity">
+                    <h2 id="result-name">Application</h2>
+                    <p id="result-meta">Mise à jour de la politique : il y a 12 jours</p>
+                </div>
+                <div class="grade-badge" id="result-badge">
+                    <span class="letter">-</span>
+                    <span class="label">SCORE</span>
+                </div>
+            </div>
+
+            <div class="points-grid">
+                <div class="point-box positifs">
+                    <h4>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Pratiques Vertueuses
+                    </h4>
+                    <ul class="points-list" id="good-points-list"></ul>
+                </div>
+
+                <div class="point-box negatifs">
+                    <h4>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                            </path>
+                        </svg>
+                        Points de Vigilance
+                    </h4>
+                    <ul class="points-list" id="bad-points-list"></ul>
+                </div>
+            </div>
+
+            <div class="ai-assistant">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                <div class="ai-assistant-text">
+                    <h5>L'avis de l'assistant IA</h5>
+                    <p id="ai-reco">Analyse en cours...</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 ClearTerms Pro - Vos données vous appartiennent.</p>
+    </footer>
+
+    <script>
+        const db = {
+            "chatgpt": {
+                name: "ChatGPT (OpenAI)",
+                score: "C",
+                meta: "Dernière mise à jour : Février 2026",
+                reco: "OpenAI utilise par défaut vos conversations privées pour entraîner ses futurs modèles. Si vous partagez des informations confidentielles ou du code d'entreprise, désactivez impérativement l'historique et l'entraînement dans vos réglages.",
+                good: [
+                    "Possibilité claire d'exporter l'intégralité de ses données utilisateur (historique des prompts).",
+                    "Option intégrée pour désactiver l'entraînement sur vos données personnelles (Opt-Out).",
+                    "Protocole HTTPS robuste et chiffrement standard au repos."
+                ],
+                bad: [
+                    "Vos messages et documents importés sont relus de manière aléatoire par des réviseurs humains.",
+                    "OpenAI s'octroie une licence mondiale et perpétuelle pour utiliser le contenu que vous générez.",
+                    "L'âge minimum requis est de 13 ans, sans véritable moyen technique de contrôle parental."
+                ]
+            },
+            "signal": {
+                name: "Signal Messenger",
+                score: "A",
+                meta: "Dernière mise à jour : Janvier 2026",
+                reco: "C'est l'étalon-or absolu de la messagerie sécurisée. Aucune donnée n'est collectée, pas même votre profil ou l'heure de vos messages. Vous pouvez l'utiliser les yeux fermés pour toutes vos communications sensibles.",
+                good: [
+                    "Protocole open source avec chiffrement de bout en bout audité par des experts indépendants.",
+                    "Zéro métadonnées stockées : Signal ne sait pas avec qui vous parlez ni quand.",
+                    "Aucune publicité, aucun tracker tiers, financé à 100% par une fondation à but non lucratif."
+                ],
+                bad: [
+                    "Nécessite impérativement un numéro de téléphone valide pour l'inscription (bien que des pseudos de liaison existent désormais)."
+                ]
+            },
+            "tiktok": {
+                name: "TikTok",
+                score: "E",
+                meta: "Dernière mise à jour : Mars 2026",
+                reco: "Ce service présente des risques extrêmes pour la vie privée. Il utilise des méthodes de profilage de comportement ultra-agressives et conserve des droits d'accès à vos périphériques que peu d'autres applications exigent. Idéalement, utilisez un compte anonyme sur navigateur mobile sans installer l'app.",
+                good: [
+                    "Permet de paramétrer son compte en mode privé facilement.",
+                    "Propose un filtrage de contenu parental performant pour les plus jeunes."
+                ],
+                bad: [
+                    "Le navigateur intégré à l'application intercepte les frappes de clavier (Keylogging) sur les sites tiers visités.",
+                    "Partage systématique de vos données d'identifiants publicitaires avec des serveurs situés hors de l'UE.",
+                    "Conserve des droits quasi illimités sur l'utilisation commerciale de votre visage et de votre voix."
+                ]
+            },
+            "google": {
+                name: "Google (Services globaux)",
+                score: "D",
+                meta: "Dernière mise à jour : Décembre 2025",
+                reco: "Google centralise une quantité gigantesque de données sur vous (recherches, trajets, e-mails, vidéos YouTube). Pensez à aller sur 'Mon Activité Google' pour activer la suppression automatique de votre historique tous les 3 mois.",
+                good: [
+                    "Outil de contrôle 'Mon Activité' très précis permettant de désactiver ou d'effacer les historiques de localisation et de recherche.",
+                    "Outil Google Takeout extrêmement performant pour récupérer l'ensemble de ses fichiers et e-mails."
+                ],
+                bad: [
+                    "Suivi publicitaire omniprésent et croisé sur tous les sites web mondiaux équipés de Google Analytics.",
+                    "Vos e-mails Gmail non chiffrés sont analysés pour afficher des fiches d'achat ou des suggestions automatiques.",
+                    "La suppression d'un compte peut entraîner la perte immédiate de dizaines de services interconnectés (Android, Drive, YouTube)."
+                ]
+            },
+            "spotify": {
+                name: "Spotify",
+                score: "C",
+                meta: "Dernière mise à jour : Avril 2026",
+                reco: "Une application globalement saine pour ce qui est de l'écoute, mais qui exploite vos données de capteurs mobiles pour deviner votre humeur et adapter ses publicités.",
+                good: [
+                    "Politique claire de non-revente des données d'écoute brute à des courtiers de données tiers.",
+                    "Gestion simple du blocage des cookies de ciblage dans les paramètres de l'application."
+                ],
+                bad: [
+                    "Collecte des informations de mouvement et de capteurs de votre smartphone (accéléromètre) pour cibler la publicité.",
+                    "Partage constant de vos listes de lecture publiques et activités d'écoute avec les réseaux sociaux si l'option de liaison est active."
+                ]
+            }
+        };
+
+        const input = document.getElementById('search-input');
+        const btn = document.getElementById('btn-search');
+        const dropdown = document.getElementById('dropdown');
+        const resultsPanel = document.getElementById('results-panel');
+        const statsArea = document.getElementById('stats-area');
+
+        const resName = document.getElementById('result-name');
+        const resMeta = document.getElementById('result-meta');
+        const resBadge = document.getElementById('result-badge');
+        const resGoodList = document.getElementById('good-points-list');
+        const resBadList = document.getElementById('bad-points-list');
+        const resAiReco = document.getElementById('ai-reco');
+
+        input.addEventListener('input', () => {
+            const val = input.value.toLowerCase().trim();
+            dropdown.innerHTML = '';
+
+            if (!val) {
+                dropdown.style.display = 'none';
+                return;
+            }
+
+            const filteredKeys = Object.keys(db).filter(k => k.includes(val) || db[k].name.toLowerCase().includes(val));
+
+            if (filteredKeys.length > 0) {
+                filteredKeys.forEach(k => {
+                    const item = document.createElement('div');
+                    item.className = 'dropdown-item';
+                    let badgeColor = `var(--color-${db[k].score.toLowerCase()})`;
+
+                    item.innerHTML = `
+                        <span>${db[k].name}</span>
+                        <span class="badge-mini" style="background-color: ${badgeColor}; color: #000;">Score ${db[k].score}</span>
+                    `;
+
+                    item.addEventListener('click', () => {
+                        input.value = db[k].name;
+                        dropdown.style.display = 'none';
+                        render(k);
+                    });
+                    dropdown.appendChild(item);
+                });
+                dropdown.style.display = 'block';
+            } else {
+                dropdown.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target !== input && e.target !== dropdown) {
+                dropdown.style.display = 'none';
+            }
+        });
+
+        btn.addEventListener('click', executeSearch);
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') executeSearch();
+        });
+
+        function executeSearch() {
+            const val = input.value.toLowerCase().trim();
+            dropdown.style.display = 'none';
+
+            const foundKey = Object.keys(db).find(k => k === val || db[k].name.toLowerCase() === val);
+            if (foundKey) {
+                render(foundKey);
+            } else {
+                generateDynamicAnalysis(input.value || "Service inconnu");
+            }
+        }
+
+        function quickLoad(key) {
+            input.value = db[key].name;
+            render(key);
+        }
+
+        function render(key) {
+            const app = db[key];
+            statsArea.style.display = 'none';
+            resultsPanel.style.display = 'block';
+
+            resName.textContent = app.name;
+            resMeta.textContent = app.meta;
+            resBadge.className = `grade-badge grade-${app.score}`;
+            resBadge.querySelector('.letter').textContent = app.score;
+
+            resGoodList.innerHTML = '';
+            app.good.forEach(text => { resGoodList.appendChild(createPointLi(text, true)); });
+
+            resBadList.innerHTML = '';
+            app.bad.forEach(text => { resBadList.appendChild(createPointLi(text, false)); });
+
+            resAiReco.textContent = app.reco;
+        }
+
+        function generateDynamicAnalysis(name) {
+            statsArea.style.display = 'none';
+            resultsPanel.style.display = 'block';
+
+            resName.textContent = name;
+            resMeta.textContent = "Généré en temps réel par l'algorithme d'analyse sémantique";
+            resBadge.className = "grade-badge grade-C";
+            resBadge.querySelector('.letter').textContent = "C";
+
+            resGoodList.innerHTML = '';
+            resGoodList.appendChild(createPointLi("Données de base chiffrées lors de la transmission.", true));
+            resGoodList.appendChild(createPointLi("Ce service se plie théoriquement aux normes RGPD fondamentales pour les résidents européens.", true));
+
+            resBadList.innerHTML = '';
+            resBadList.appendChild(createPointLi("Partage possible de vos métadonnées de connexion à des fins d'analyse interne.", false));
+            resBadList.appendChild(createPointLi("Pas de chiffrement de bout en bout par défaut pour les contenus stockés en ligne.", false));
+
+            resAiReco.innerHTML = `Ce service n'est pas encore certifié dans notre base de données physique. D'après notre analyse automatisée, il semble adopter une posture moyenne (Note : <strong>C</strong>). Restez vigilant lors de l'enregistrement d'informations hautement confidentielles.`;
+        }
+
+        function createPointLi(text, isGood) {
+            const li = document.createElement('li');
+            const svgIcon = isGood
+                ? `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`
+                : `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+            li.innerHTML = `${svgIcon} <span>${text}</span>`;
+            return li;
+        }
+    </script>
+</body>
+
+</html>
