@@ -1,707 +1,977 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ClearTerms Pro - Le Décodeur de CGU Ultra-Performant</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="ClearTerms Pro — comprendre plus simplement les pratiques de confidentialité des services numériques.">
+    <meta name="theme-color" content="#08111f">
+    <title>ClearTerms Pro — Comprendre les CGU sans le jargon</title>
     <style>
         :root {
-            --bg-app: #0f172a;
-            --bg-card: #1e293b;
-            --bg-card-hover: #334155;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #38bdf8;
-            --primary-hover: #0ea5e9;
-            --border-color: #334155;
-
-            /* Système de Score Universel */
-            --color-a: #10b981;
-            --color-b: #10b981;
-            --color-c: #f59e0b;
-            --color-d: #f97316;
-            --color-e: #ef4444;
+            --bg: #07111f;
+            --bg2: #0b1728;
+            --card: rgba(15, 29, 48, .84);
+            --solid: #101f34;
+            --text: #f7fbff;
+            --muted: #9fb0c5;
+            --line: rgba(148, 163, 184, .16);
+            --blue: #38bdf8;
+            --violet: #818cf8;
+            --green: #34d399;
+            --yellow: #fbbf24;
+            --red: #fb7185;
+            --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+            --r: 22px;
+            --max: 1050px
         }
 
-        /* Reset & Styles Globaux */
         * {
             box-sizing: border-box;
             margin: 0;
-            padding: 0;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
         }
 
         body {
-            background-color: var(--bg-app);
-            color: var(--text-main);
             min-height: 100vh;
+            color: var(--text);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at 10% 0%, rgba(56, 189, 248, .14), transparent 30rem), radial-gradient(circle at 90% 5%, rgba(129, 140, 248, .13), transparent 30rem), linear-gradient(180deg, var(--bg), #081322 60%, var(--bg));
+            overflow-x: hidden
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid rgba(56, 189, 248, .45);
+            outline-offset: 3px
+        }
+
+        .page {
+            width: min(calc(100% - 28px), var(--max));
+            margin: auto;
+            padding: 18px 0 38px
+        }
+
+        .topbar {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            overflow-x: hidden;
-            padding: 20px;
+            justify-content: space-between;
+            padding: 8px 0 28px
         }
 
-        /* Layout Container */
-        .app-container {
-            width: 100%;
-            max-width: 850px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px
+        }
+
+        .mark {
+            width: 43px;
+            height: 43px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--blue), var(--violet));
+            color: #07111f;
+            font-weight: 950;
+            box-shadow: 0 12px 30px rgba(56, 189, 248, .2)
+        }
+
+        .brand b {
+            font-size: 1.05rem
+        }
+
+        .brand small {
+            display: block;
+            color: #71839b;
+            margin-top: 2px
+        }
+
+        .top-badge {
+            padding: 8px 11px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: .76rem;
+            background: rgba(15, 29, 48, .5)
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            gap: 18px;
+            margin-bottom: 20px
+        }
+
+        .hero-main,
+        .hero-side,
+        .search-card,
+        .quick-card,
+        .result,
+        .empty,
+        details {
+            border: 1px solid var(--line);
+            background: var(--card);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px)
+        }
+
+        .hero-main {
+            padding: 38px;
+            border-radius: 28px
+        }
+
+        .eyebrow {
+            color: #b9eaff;
+            font-size: .76rem;
+            font-weight: 850;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            margin-bottom: 15px
+        }
+
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 15px var(--green);
+            margin-right: 7px
+        }
+
+        h1 {
+            font-size: clamp(2.45rem, 6vw, 4.7rem);
+            line-height: .97;
+            letter-spacing: -.065em
+        }
+
+        .gradient {
+            background: linear-gradient(100deg, #fff 20%, #8bdcff 60%, #a5b4fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin-top: 17px;
+            color: var(--muted);
+            line-height: 1.7
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 23px
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 13px;
+            padding: 12px 16px;
+            font-weight: 800;
+            transition: .2s
+        }
+
+        .primary {
+            background: linear-gradient(135deg, #67d7ff, #8b92ff);
+            color: #06101d
+        }
+
+        .primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05)
+        }
+
+        .secondary {
+            background: #15263d;
+            color: var(--text);
+            border: 1px solid var(--line)
+        }
+
+        .secondary:hover {
+            transform: translateY(-2px);
+            border-color: rgba(56, 189, 248, .4)
+        }
+
+        .hero-side {
+            border-radius: 28px;
+            padding: 23px;
             display: flex;
             flex-direction: column;
-            gap: 24px;
-            margin-top: 20px;
+            justify-content: space-between
         }
 
-        /* Header */
-        header {
-            text-align: center;
-            margin-bottom: 10px;
+        .side-title {
+            font-size: .76rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--muted);
+            font-weight: 850
         }
 
-        header h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: linear-gradient(to right, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.05em;
+        .mini {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line)
         }
 
-        header p {
-            color: var(--text-muted);
-            margin-top: 8px;
-            font-size: 1.1rem;
+        .mini:last-child {
+            border: 0
         }
 
-        /* Zone de Recherche Ultra-Puissante */
-        .search-wrapper {
+        .mini strong {
+            font-size: 1.1rem
+        }
+
+        .mini span {
+            font-size: .82rem;
+            color: var(--muted);
+            text-align: right
+        }
+
+        .search-card {
             position: relative;
-            width: 100%;
+            z-index: 20;
+            padding: 10px;
+            border-radius: 20px;
+            border-color: rgba(56, 189, 248, .22);
+            background: linear-gradient(135deg, rgba(56, 189, 248, .08), rgba(129, 140, 248, .07))
         }
 
         .search-box {
             display: flex;
-            background: var(--bg-card);
-            border: 2px solid var(--border-color);
-            border-radius: 14px;
-            padding: 6px;
-            transition: border-color 0.25s, box-shadow 0.25s;
-        }
-
-        .search-box:focus-within {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+            gap: 7px;
+            padding: 5px;
+            background: var(--solid);
+            border: 1px solid var(--line);
+            border-radius: 14px
         }
 
         .search-box input {
             flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
             background: transparent;
-            border: none;
-            outline: none;
-            color: var(--text-main);
-            font-size: 1.1rem;
-            padding: 10px 16px;
+            color: var(--text);
+            padding: 11px 8px
         }
 
         .search-box input::placeholder {
-            color: var(--text-muted);
+            color: #71839b
         }
 
         .search-box button {
-            background: var(--primary);
-            color: #0f172a;
-            border: none;
-            padding: 12px 24px;
-            font-size: 1rem;
-            font-weight: 700;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: background-color 0.2s, transform 0.1s;
+            min-width: 110px
         }
 
-        .search-box button:hover {
-            background-color: var(--primary-hover);
-        }
-
-        .search-box button:active {
-            transform: scale(0.97);
-        }
-
-        /* Suggestions intelligentes et rapides */
-        .autocomplete-dropdown {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            margin-top: 8px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-            z-index: 100;
-            max-height: 280px;
-            overflow-y: auto;
-            display: none;
-        }
-
-        .dropdown-item {
+        .help {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            padding: 12px 18px;
-            cursor: pointer;
-            transition: background-color 0.15s;
-            font-weight: 500;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #71839b;
+            font-size: .73rem;
+            padding: 8px 6px 1px
         }
 
-        .dropdown-item:last-child {
-            border-bottom: none;
+        .kbd {
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            padding: 2px 5px
         }
 
-        .dropdown-item:hover {
-            background-color: var(--bg-card-hover);
-        }
-
-        .dropdown-item .badge-mini {
-            font-size: 0.8rem;
-            font-weight: bold;
-            padding: 2px 8px;
-            border-radius: 6px;
-        }
-
-        /* Zone de Résultats Moderne */
-        .result-panel {
+        .auto {
             display: none;
-            background: var(--bg-card);
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            padding: 24px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            top: calc(100% + 7px);
+            padding: 6px;
+            background: var(--solid);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            max-height: 310px;
+            overflow: auto
         }
 
-        @keyframes slideUp {
+        .auto.open {
+            display: block
+        }
+
+        .suggestion {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            text-align: left;
+            gap: 12px
+        }
+
+        .suggestion:hover {
+            background: #172b44
+        }
+
+        .suggestion small {
+            display: block;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .pill {
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: .7rem;
+            font-weight: 900;
+            white-space: nowrap
+        }
+
+        .A,
+        .B {
+            background: rgba(52, 211, 153, .16);
+            color: #7af0bf
+        }
+
+        .C {
+            background: rgba(251, 191, 36, .15);
+            color: #ffd66d
+        }
+
+        .D,
+        .E {
+            background: rgba(251, 113, 133, .15);
+            color: #ff9bad
+        }
+
+        .section {
+            margin-top: 22px
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 10px;
+            margin-bottom: 11px
+        }
+
+        .head h2 {
+            font-size: 1.15rem
+        }
+
+        .head p {
+            font-size: .82rem;
+            color: var(--muted)
+        }
+
+        .quick {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 11px
+        }
+
+        .quick-card {
+            border-radius: 17px;
+            padding: 17px;
+            text-align: left;
+            color: var(--text);
+            transition: .2s;
+            box-shadow: none
+        }
+
+        .quick-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(56, 189, 248, .4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .2)
+        }
+
+        .quick-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .quick-card h3 {
+            font-size: .96rem
+        }
+
+        .quick-card p {
+            margin-top: 9px;
+            color: var(--muted);
+            font-size: .78rem;
+            line-height: 1.5
+        }
+
+        .result,
+        .empty {
+            display: none;
+            margin-top: 21px;
+            border-radius: 23px;
+            overflow: hidden
+        }
+
+        .result.visible,
+        .empty.visible {
+            display: block;
+            animation: up .35s ease
+        }
+
+        @keyframes up {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(9px)
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: none
             }
         }
 
-        .result-main-info {
+        .result-head {
+            padding: 23px;
             display: flex;
-            flex-direction: column;
-            gap: 20px;
+            justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 20px;
-            margin-bottom: 20px;
+            gap: 18px;
+            border-bottom: 1px solid var(--line)
         }
 
-        @media (min-width: 600px) {
-            .result-main-info {
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-            }
+        .identity h2 {
+            font-size: clamp(1.45rem, 4vw, 2.1rem);
+            letter-spacing: -.04em
         }
 
-        .app-identity h2 {
-            font-size: 2rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
+        .identity p {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: .83rem
         }
 
-        .app-identity p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-top: 4px;
-        }
-
-        /* Grade Badge (Grand) */
-        .grade-badge {
-            width: 90px;
-            height: 90px;
+        .badge {
+            width: 80px;
+            height: 80px;
             border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .grade-badge .letter {
-            font-size: 2.5rem;
-            line-height: 1;
-        }
-
-        .grade-badge .label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-top: 2px;
-            opacity: 0.9;
-        }
-
-        /* Classes de Grade */
-        .grade-A {
-            background: linear-gradient(135deg, #059669, #10b981);
-            color: #fff;
-        }
-
-        .grade-B {
-            background: linear-gradient(135deg, #16a34a, #22c55e);
-            color: #fff;
-        }
-
-        .grade-C {
-            background: linear-gradient(135deg, #d97706, #f59e0b);
-            color: #fff;
-        }
-
-        .grade-D {
-            background: linear-gradient(135deg, #ea580c, #f97316);
-            color: #fff;
-        }
-
-        .grade-E {
-            background: linear-gradient(135deg, #dc2626, #ef4444);
-            color: #fff;
-        }
-
-        /* Grille des sections (Points positifs, négatifs, etc.) */
-        .points-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
+            place-items: center;
+            font-size: 2.25rem;
+            font-weight: 950;
+            color: #07111f;
+            flex: none
         }
 
-        @media (min-width: 768px) {
-            .points-grid {
-                grid-template-columns: 1fr 1fr;
+        .badge.A,
+        .badge.B {
+            background: linear-gradient(135deg, #34d399, #6ee7b7)
+        }
+
+        .badge.C {
+            background: linear-gradient(135deg, #fbbf24, #fde68a)
+        }
+
+        .badge.D {
+            background: linear-gradient(135deg, #fb923c, #fdba74)
+        }
+
+        .badge.E {
+            background: linear-gradient(135deg, #fb7185, #fda4af)
+        }
+
+        .result-body {
+            padding: 22px
+        }
+
+        .notice {
+            display: flex;
+            gap: 9px;
+            padding: 12px 14px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(251, 191, 36, .2);
+            background: rgba(251, 191, 36, .06);
+            border-radius: 13px;
+            color: #e9dcae;
+            font-size: .78rem;
+            line-height: 1.55
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .box {
+            border: 1px solid var(--line);
+            background: rgba(7, 17, 31, .25);
+            border-radius: 16px;
+            padding: 17px
+        }
+
+        .box h3 {
+            font-size: .92rem;
+            margin-bottom: 12px
+        }
+
+        .good {
+            color: #72edbd
+        }
+
+        .bad {
+            color: #ff9eac
+        }
+
+        .list {
+            list-style: none;
+            display: grid;
+            gap: 10px
+        }
+
+        .list li {
+            display: flex;
+            gap: 8px;
+            color: #dce6f2;
+            font-size: .84rem;
+            line-height: 1.55
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+            flex: none;
+            margin-top: 2px
+        }
+
+        .good-icon {
+            color: var(--green)
+        }
+
+        .bad-icon {
+            color: var(--red)
+        }
+
+        .summary {
+            margin-top: 14px;
+            border: 1px solid rgba(56, 189, 248, .18);
+            background: linear-gradient(135deg, rgba(56, 189, 248, .07), rgba(129, 140, 248, .06));
+            border-radius: 16px;
+            padding: 17px
+        }
+
+        .summary b {
+            color: #9bdfff;
+            font-size: .9rem
+        }
+
+        .summary p {
+            margin-top: 8px;
+            color: #d8e5f3;
+            font-size: .85rem;
+            line-height: 1.65
+        }
+
+        .source {
+            margin-top: 9px
+        }
+
+        .source a {
+            color: #8bdcff;
+            text-decoration: none
+        }
+
+        .source a:hover {
+            text-decoration: underline
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px
+        }
+
+        .empty h2 {
+            font-size: 1.18rem
+        }
+
+        .empty p {
+            max-width: 620px;
+            margin: 8px auto;
+            color: var(--muted);
+            line-height: 1.65;
+            font-size: .86rem
+        }
+
+        .empty .btn {
+            margin-top: 14px
+        }
+
+        .faq {
+            display: grid;
+            gap: 9px
+        }
+
+        details {
+            border-radius: 15px;
+            box-shadow: none
+        }
+
+        summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 16px;
+            font-weight: 750
+        }
+
+        summary::-webkit-details-marker {
+            display: none
+        }
+
+        summary:after {
+            content: "+";
+            float: right;
+            color: var(--blue)
+        }
+
+        details[open] summary:after {
+            content: "−"
+        }
+
+        details p {
+            padding: 0 16px 16px;
+            color: var(--muted);
+            line-height: 1.65;
+            font-size: .84rem
+        }
+
+        footer {
+            margin-top: 34px;
+            padding: 21px 0 5px;
+            border-top: 1px solid var(--line);
+            text-align: center;
+            color: #71839b;
+            font-size: .76rem;
+            line-height: 1.6
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 7px
+        }
+
+        .footer-links button {
+            background: none;
+            border: 0;
+            color: var(--muted);
+            text-decoration: underline
+        }
+
+        .toast {
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 20px;
+            transform: translate(-50%, 20px);
+            opacity: 0;
+            pointer-events: none;
+            background: #eaf8ff;
+            color: #07111f;
+            padding: 10px 14px;
+            border-radius: 11px;
+            font-size: .8rem;
+            font-weight: 800;
+            transition: .25s;
+            box-shadow: 0 15px 35px #0005
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        @media(max-width:800px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .quick {
+                grid-template-columns: 1fr 1fr
             }
         }
 
-        .point-box {
-            background: rgba(15, 23, 42, 0.3);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 18px;
+        @media(max-width:620px) {
+            .page {
+                width: calc(100% - 18px);
+                padding-top: 12px
+            }
+
+            .top-badge {
+                display: none
+            }
+
+            .hero-main {
+                padding: 27px 20px;
+                border-radius: 22px
+            }
+
+            .hero-side {
+                border-radius: 22px
+            }
+
+            .quick,
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .search-box {
+                flex-wrap: wrap
+            }
+
+            .search-box input {
+                flex-basis: 100%
+            }
+
+            .search-box button {
+                width: 100%
+            }
+
+            .result-head {
+                padding: 18px;
+                align-items: flex-start
+            }
+
+            .result-body {
+                padding: 18px
+            }
+
+            .badge {
+                width: 67px;
+                height: 67px;
+                font-size: 1.85rem
+            }
         }
 
-        .point-box h4 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        @media(prefers-reduced-motion:reduce) {
 
-        .point-box.negatifs h4 {
-            color: #f87171;
-        }
-
-        .point-box.positifs h4 {
-            color: #4ade80;
-        }
-
-        .points-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .points-list li {
-            font-size: 0.95rem;
-            line-height: 1.5;
-            color: var(--text-main);
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-        }
-
-        .points-list li svg {
-            flex-shrink: 0;
-            width: 18px;
-            height: 18px;
-            margin-top: 3px;
-        }
-
-        /* IA Chat / Conseils intelligents intégrés */
-        .ai-assistant {
-            margin-top: 20px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.08));
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 12px;
-            padding: 16px;
-            display: flex;
-            gap: 12px;
-            align-items: flex-start;
-        }
-
-        .ai-assistant svg {
-            flex-shrink: 0;
-            width: 24px;
-            height: 24px;
-            color: var(--primary);
-        }
-
-        .ai-assistant-text h5 {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 4px;
-        }
-
-        .ai-assistant-text p {
-            font-size: 0.9rem;
-            color: var(--text-main);
-            line-height: 1.5;
-        }
-
-        /* Accueil par défaut / Statistiques */
-        .stats-dashboard {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-top: 10px;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--primary);
-        }
-
-        .stat-card h3 {
-            font-size: 1.8rem;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-
-        .stat-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        /* Footer */
-        footer {
-            margin-top: auto;
-            padding: 40px 0 20px 0;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            text-align: center;
+            *,
+            *:before,
+            *:after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important
+            }
         }
     </style>
 </head>
 
 <body>
-
-    <div class="app-container">
-
-        <header>
-            <h1>ClearTerms Pro</h1>
-            <p>Le décodeur instantané de CGU propulsé par l'IA communautaire</p>
+    <div class="page">
+        <header class="topbar">
+            <div class="brand">
+                <div class="mark">CT</div>
+                <div><b>ClearTerms Pro</b><small>Décodeur de confidentialité</small></div>
+            </div>
+            <div class="top-badge">Prototype • base locale</div>
         </header>
 
-        <div class="search-wrapper">
-            <div class="search-box">
-                <input type="text" id="search-input"
-                    placeholder="Entrez un service : Google, ChatGPT, TikTok, Spotify..." autocomplete="off">
-                <button type="button" id="btn-search">Analyser</button>
-            </div>
-            <div class="autocomplete-dropdown" id="dropdown"></div>
-        </div>
-
-        <div class="stats-dashboard" id="stats-area">
-            <div class="stat-card" onclick="quickLoad('chatgpt')">
-                <h3>ChatGPT</h3>
-                <p>Score IA : <strong>C</strong> (Données d'entraînement)</p>
-            </div>
-            <div class="stat-card" onclick="quickLoad('signal')">
-                <h3>Signal</h3>
-                <p>Score IA : <strong>A</strong> (Respect total)</p>
-            </div>
-            <div class="stat-card" onclick="quickLoad('tiktok')">
-                <h3>TikTok</h3>
-                <p>Score IA : <strong>E</strong> (Collecte massive)</p>
-            </div>
-        </div>
-
-        <section class="result-panel" id="results-panel">
-            <div class="result-main-info">
-                <div class="app-identity">
-                    <h2 id="result-name">Application</h2>
-                    <p id="result-meta">Mise à jour de la politique : il y a 12 jours</p>
+        <main>
+            <section class="hero">
+                <div class="hero-main">
+                    <div class="eyebrow"><span class="dot"></span> Comprendre avant d'accepter</div>
+                    <h1><span class="gradient">Les CGU,</span><br>sans le jargon.</h1>
+                    <p>Recherchez un service et retrouvez une synthèse claire des éléments de confidentialité à
+                        regarder, sans prétendre remplacer la politique officielle.</p>
+                    <div class="actions"><button class="btn primary" id="focus-search">Commencer une
+                            recherche</button><button class="btn secondary" id="show-examples">Voir les
+                            exemples</button></div>
                 </div>
-                <div class="grade-badge" id="result-badge">
-                    <span class="letter">-</span>
-                    <span class="label">SCORE</span>
-                </div>
-            </div>
+                <aside class="hero-side">
+                    <div class="side-title">Comment ça marche</div>
+                    <div class="mini"><strong>01</strong><span>Choisissez un service</span></div>
+                    <div class="mini"><strong>02</strong><span>Lisez les points clés</span></div>
+                    <div class="mini"><strong>03</strong><span>Vérifiez la source officielle</span></div>
+                </aside>
+            </section>
 
-            <div class="points-grid">
-                <div class="point-box positifs">
-                    <h4>
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        Pratiques Vertueuses
-                    </h4>
-                    <ul class="points-list" id="good-points-list"></ul>
+            <section class="search-card" aria-label="Recherche de service">
+                <div class="search-box">
+                    <input id="search-input" type="search" placeholder="Ex. ChatGPT, Signal, TikTok, Google..."
+                        autocomplete="off" spellcheck="false" aria-label="Rechercher un service">
+                    <button class="btn primary" id="btn-search" type="button">Analyser</button>
                 </div>
+                <div class="help"><span>La base actuelle contient des fiches de démonstration.</span><span><span
+                            class="kbd">Entrée</span> lancer</span></div>
+                <div class="auto" id="auto" role="listbox" aria-label="Suggestions"></div>
+            </section>
 
-                <div class="point-box negatifs">
-                    <h4>
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
-                            </path>
-                        </svg>
-                        Points de Vigilance
-                    </h4>
-                    <ul class="points-list" id="bad-points-list"></ul>
+            <section class="section" id="examples">
+                <div class="head">
+                    <div>
+                        <h2>Explorer les exemples</h2>
+                        <p>Cliquez sur une fiche pour afficher son contenu.</p>
+                    </div>
                 </div>
-            </div>
+                <div class="quick" id="quick"></div>
+            </section>
 
-            <div class="ai-assistant">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-                <div class="ai-assistant-text">
-                    <h5>L'avis de l'assistant IA</h5>
-                    <p id="ai-reco">Analyse en cours...</p>
+            <section class="result" id="results" aria-live="polite">
+                <div class="result-head">
+                    <div class="identity">
+                        <h2 id="result-name"></h2>
+                        <p id="result-meta"></p>
+                    </div>
+                    <div class="badge" id="badge"><span id="score">—</span></div>
                 </div>
-            </div>
-        </section>
+                <div class="result-body">
+                    <div class="notice">ⓘ <span>Cette fiche est informative et non juridique. Les politiques changent :
+                            vérifiez toujours le document officiel et sa date.</span></div>
+                    <div class="grid">
+                        <article class="box">
+                            <h3 class="good">✓ Points à retenir</h3>
+                            <ul class="list" id="good"></ul>
+                        </article>
+                        <article class="box">
+                            <h3 class="bad">! Points de vigilance</h3>
+                            <ul class="list" id="bad"></ul>
+                        </article>
+                    </div>
+                    <div class="summary"><b>✦ Résumé ClearTerms</b>
+                        <p id="summary"></p>
+                        <div class="source"><a id="source" href="#" target="_blank" rel="noopener noreferrer">Consulter
+                                la source officielle ↗</a></div>
+                    </div>
+                </div>
+            </section>
 
+            <section class="empty" id="empty" aria-live="polite">
+                <h2>Aucune fiche vérifiée dans cette base</h2>
+                <p>ClearTerms Pro ne fabrique pas de score pour un service inconnu. Ajoutez une fiche vérifiée à la base
+                    ou consultez directement la documentation officielle du service.</p>
+                <button class="btn secondary" id="clear">Effacer la recherche</button>
+            </section>
+
+            <section class="section">
+                <div class="head">
+                    <div>
+                        <h2>Questions fréquentes</h2>
+                        <p>À propos des résultats affichés.</p>
+                    </div>
+                </div>
+                <div class="faq">
+                    <details>
+                        <summary>Le score A à E est-il une note juridique ?</summary>
+                        <p>Non. C'est une convention visuelle du prototype. Il ne s'agit ni d'une certification ni d'un
+                            avis juridique.</p>
+                    </details>
+                    <details>
+                        <summary>Pourquoi ne pas générer une note pour tous les sites ?</summary>
+                        <p>Une analyse inventée peut présenter comme certain un élément qui n'a pas été vérifié. Cette
+                            version préfère signaler l'absence de fiche.</p>
+                    </details>
+                    <details>
+                        <summary>Que faut-il regarder dans une politique de confidentialité ?</summary>
+                        <p>Notamment les données collectées, les finalités, les destinataires, la conservation, vos
+                            droits et les moyens de les exercer.</p>
+                    </details>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 ClearTerms Pro — Prototype de synthèse informative.</p>
+            <div class="footer-links"><button id="top">Retour en haut</button><span>•</span><span>Les recherches restent
+                    dans cette page.</span></div>
+        </footer>
     </div>
-
-    <footer>
-        <p>© 2026 ClearTerms Pro - Vos données vous appartiennent.</p>
-    </footer>
+    <div class="toast" id="toast" role="status"></div>
 
     <script>
+        "use strict";
+
+        /* Base de démonstration.
+           Pour une vraie mise en production, chaque fiche doit être vérifiée,
+           datée et reliée à la documentation officielle correspondante. */
         const db = {
-            "chatgpt": {
-                name: "ChatGPT (OpenAI)",
-                score: "C",
-                meta: "Dernière mise à jour : Février 2026",
-                reco: "OpenAI utilise par défaut vos conversations privées pour entraîner ses futurs modèles. Si vous partagez des informations confidentielles ou du code d'entreprise, désactivez impérativement l'historique et l'entraînement dans vos réglages.",
-                good: [
-                    "Possibilité claire d'exporter l'intégralité de ses données utilisateur (historique des prompts).",
-                    "Option intégrée pour désactiver l'entraînement sur vos données personnelles (Opt-Out).",
-                    "Protocole HTTPS robuste et chiffrement standard au repos."
-                ],
-                bad: [
-                    "Vos messages et documents importés sont relus de manière aléatoire par des réviseurs humains.",
-                    "OpenAI s'octroie une licence mondiale et perpétuelle pour utiliser le contenu que vous générez.",
-                    "L'âge minimum requis est de 13 ans, sans véritable moyen technique de contrôle parental."
-                ]
-            },
-            "signal": {
-                name: "Signal Messenger",
-                score: "A",
-                meta: "Dernière mise à jour : Janvier 2026",
-                reco: "C'est l'étalon-or absolu de la messagerie sécurisée. Aucune donnée n'est collectée, pas même votre profil ou l'heure de vos messages. Vous pouvez l'utiliser les yeux fermés pour toutes vos communications sensibles.",
-                good: [
-                    "Protocole open source avec chiffrement de bout en bout audité par des experts indépendants.",
-                    "Zéro métadonnées stockées : Signal ne sait pas avec qui vous parlez ni quand.",
-                    "Aucune publicité, aucun tracker tiers, financé à 100% par une fondation à but non lucratif."
-                ],
-                bad: [
-                    "Nécessite impérativement un numéro de téléphone valide pour l'inscription (bien que des pseudos de liaison existent désormais)."
-                ]
-            },
-            "tiktok": {
-                name: "TikTok",
-                score: "E",
-                meta: "Dernière mise à jour : Mars 2026",
-                reco: "Ce service présente des risques extrêmes pour la vie privée. Il utilise des méthodes de profilage de comportement ultra-agressives et conserve des droits d'accès à vos périphériques que peu d'autres applications exigent. Idéalement, utilisez un compte anonyme sur navigateur mobile sans installer l'app.",
-                good: [
-                    "Permet de paramétrer son compte en mode privé facilement.",
-                    "Propose un filtrage de contenu parental performant pour les plus jeunes."
-                ],
-                bad: [
-                    "Le navigateur intégré à l'application intercepte les frappes de clavier (Keylogging) sur les sites tiers visités.",
-                    "Partage systématique de vos données d'identifiants publicitaires avec des serveurs situés hors de l'UE.",
-                    "Conserve des droits quasi illimités sur l'utilisation commerciale de votre visage et de votre voix."
-                ]
-            },
-            "google": {
-                name: "Google (Services globaux)",
-                score: "D",
-                meta: "Dernière mise à jour : Décembre 2025",
-                reco: "Google centralise une quantité gigantesque de données sur vous (recherches, trajets, e-mails, vidéos YouTube). Pensez à aller sur 'Mon Activité Google' pour activer la suppression automatique de votre historique tous les 3 mois.",
-                good: [
-                    "Outil de contrôle 'Mon Activité' très précis permettant de désactiver ou d'effacer les historiques de localisation et de recherche.",
-                    "Outil Google Takeout extrêmement performant pour récupérer l'ensemble de ses fichiers et e-mails."
-                ],
-                bad: [
-                    "Suivi publicitaire omniprésent et croisé sur tous les sites web mondiaux équipés de Google Analytics.",
-                    "Vos e-mails Gmail non chiffrés sont analysés pour afficher des fiches d'achat ou des suggestions automatiques.",
-                    "La suppression d'un compte peut entraîner la perte immédiate de dizaines de services interconnectés (Android, Drive, YouTube)."
-                ]
-            },
-            "spotify": {
-                name: "Spotify",
-                score: "C",
-                meta: "Dernière mise à jour : Avril 2026",
-                reco: "Une application globalement saine pour ce qui est de l'écoute, mais qui exploite vos données de capteurs mobiles pour deviner votre humeur et adapter ses publicités.",
-                good: [
-                    "Politique claire de non-revente des données d'écoute brute à des courtiers de données tiers.",
-                    "Gestion simple du blocage des cookies de ciblage dans les paramètres de l'application."
-                ],
-                bad: [
-                    "Collecte des informations de mouvement et de capteurs de votre smartphone (accéléromètre) pour cibler la publicité.",
-                    "Partage constant de vos listes de lecture publiques et activités d'écoute avec les réseaux sociaux si l'option de liaison est active."
-                ]
-            }
+            chatgpt: { name: "ChatGPT (OpenAI)", score: "C", meta: "Fiche de démonstration • vérification officielle à refaire avant publication", source: "https://openai.com/policies/", summary: "Cette fiche sert d'exemple. Vérifiez les réglages de données, les options d'entraînement et la politique officielle correspondant à votre compte.", good: ["Des réglages liés à l'utilisation des données existent selon le produit et le type de compte.", "Des fonctions permettent de gérer ou d'exporter certaines données du compte.", "La connexion au service utilise des mécanismes de sécurité standards du web."], bad: ["Les conditions et réglages peuvent varier selon le produit et le compte.", "Les règles d'utilisation des conversations doivent être vérifiées dans la documentation officielle à jour.", "Une synthèse simplifiée ne suffit pas pour évaluer toutes les implications de confidentialité."] },
+            signal: { name: "Signal Messenger", score: "A", meta: "Fiche de démonstration • vérification officielle à refaire avant publication", source: "https://signal.org/legal/", summary: "La fiche présente les caractéristiques de confidentialité mises en avant par le service. Pour une conclusion actuelle, consultez directement les documents officiels de Signal.", good: ["Le service est conçu autour du chiffrement de bout en bout des communications.", "Le projet publie une partie importante de son code et de sa documentation technique.", "Le service n'est pas présenté comme reposant sur une publicité classique fondée sur le profilage."], bad: ["L'inscription et le fonctionnement du compte impliquent certaines informations à vérifier dans la politique actuelle.", "Aucun service ne doit être considéré comme sans risque sans vérifier ses documents à jour."] },
+            tiktok: { name: "TikTok", score: "E", meta: "Fiche de démonstration • vérification officielle à refaire avant publication", source: "https://www.tiktok.com/legal/page/eea/privacy-policy/fr", summary: "Cette fiche est illustrative. Pour connaître précisément les données collectées, leurs finalités et les partenaires concernés, consultez la politique officielle de TikTok.", good: ["Le service propose des réglages de confidentialité et de visibilité du compte.", "Des outils de contrôle et de sécurité sont proposés aux utilisateurs."], bad: ["La personnalisation du service repose notamment sur le traitement de données d'utilisation.", "Les finalités, partenaires et durées de conservation doivent être vérifiés dans la politique à jour.", "Les fonctionnalités et règles peuvent différer selon l'âge, le pays et la version du service."] },
+            google: { name: "Google", score: "D", meta: "Fiche de démonstration • vérification officielle à refaire avant publication", source: "https://policies.google.com/privacy?hl=fr", summary: "Google propose de nombreux réglages permettant de consulter ou gérer certaines activités. Examinez les paramètres du compte et la politique correspondant au service utilisé.", good: ["Des outils permettent de consulter et gérer différentes activités du compte.", "Des mécanismes d'exportation sont proposés pour plusieurs services.", "Les utilisateurs disposent de réglages liés à la personnalisation et à la publicité."], bad: ["L'écosystème regroupe de nombreux services, avec des pratiques pouvant varier.", "La personnalisation publicitaire et les données d'activité nécessitent une lecture attentive des réglages.", "La suppression ou modification d'un compte peut avoir des conséquences sur les services associés."] },
+            spotify: { name: "Spotify", score: "C", meta: "Fiche de démonstration • vérification officielle à refaire avant publication", source: "https://www.spotify.com/fr/legal/privacy-policy/", summary: "Cette fiche fournit une lecture simplifiée de démonstration. Consultez la politique officielle pour connaître les données et finalités actuellement applicables.", good: ["Le service fournit des réglages de compte et de confidentialité.", "Les utilisateurs peuvent accéder à certaines informations liées à leur compte et à leurs données."], bad: ["Le service traite des données liées à l'utilisation et aux préférences.", "Les données et finalités peuvent évoluer avec les fonctionnalités.", "Les paramètres publicitaires et de personnalisation doivent être vérifiés individuellement."] }
         };
 
-        const input = document.getElementById('search-input');
-        const btn = document.getElementById('btn-search');
-        const dropdown = document.getElementById('dropdown');
-        const resultsPanel = document.getElementById('results-panel');
-        const statsArea = document.getElementById('stats-area');
-
-        const resName = document.getElementById('result-name');
-        const resMeta = document.getElementById('result-meta');
-        const resBadge = document.getElementById('result-badge');
-        const resGoodList = document.getElementById('good-points-list');
-        const resBadList = document.getElementById('bad-points-list');
-        const resAiReco = document.getElementById('ai-reco');
-
-        input.addEventListener('input', () => {
-            const val = input.value.toLowerCase().trim();
-            dropdown.innerHTML = '';
-
-            if (!val) {
-                dropdown.style.display = 'none';
-                return;
-            }
-
-            const filteredKeys = Object.keys(db).filter(k => k.includes(val) || db[k].name.toLowerCase().includes(val));
-
-            if (filteredKeys.length > 0) {
-                filteredKeys.forEach(k => {
-                    const item = document.createElement('div');
-                    item.className = 'dropdown-item';
-                    let badgeColor = `var(--color-${db[k].score.toLowerCase()})`;
-
-                    item.innerHTML = `
-                        <span>${db[k].name}</span>
-                        <span class="badge-mini" style="background-color: ${badgeColor}; color: #000;">Score ${db[k].score}</span>
-                    `;
-
-                    item.addEventListener('click', () => {
-                        input.value = db[k].name;
-                        dropdown.style.display = 'none';
-                        render(k);
-                    });
-                    dropdown.appendChild(item);
-                });
-                dropdown.style.display = 'block';
-            } else {
-                dropdown.style.display = 'none';
-            }
-        });
-
-        document.addEventListener('click', (e) => {
-            if (e.target !== input && e.target !== dropdown) {
-                dropdown.style.display = 'none';
-            }
-        });
-
-        btn.addEventListener('click', executeSearch);
-        input.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') executeSearch();
-        });
-
-        function executeSearch() {
-            const val = input.value.toLowerCase().trim();
-            dropdown.style.display = 'none';
-
-            const foundKey = Object.keys(db).find(k => k === val || db[k].name.toLowerCase() === val);
-            if (foundKey) {
-                render(foundKey);
-            } else {
-                generateDynamicAnalysis(input.value || "Service inconnu");
-            }
-        }
-
-        function quickLoad(key) {
-            input.value = db[key].name;
-            render(key);
-        }
-
-        function render(key) {
-            const app = db[key];
-            statsArea.style.display = 'none';
-            resultsPanel.style.display = 'block';
-
-            resName.textContent = app.name;
-            resMeta.textContent = app.meta;
-            resBadge.className = `grade-badge grade-${app.score}`;
-            resBadge.querySelector('.letter').textContent = app.score;
-
-            resGoodList.innerHTML = '';
-            app.good.forEach(text => { resGoodList.appendChild(createPointLi(text, true)); });
-
-            resBadList.innerHTML = '';
-            app.bad.forEach(text => { resBadList.appendChild(createPointLi(text, false)); });
-
-            resAiReco.textContent = app.reco;
-        }
-
-        function generateDynamicAnalysis(name) {
-            statsArea.style.display = 'none';
-            resultsPanel.style.display = 'block';
-
-            resName.textContent = name;
-            resMeta.textContent = "Généré en temps réel par l'algorithme d'analyse sémantique";
-            resBadge.className = "grade-badge grade-C";
-            resBadge.querySelector('.letter').textContent = "C";
-
-            resGoodList.innerHTML = '';
-            resGoodList.appendChild(createPointLi("Données de base chiffrées lors de la transmission.", true));
-            resGoodList.appendChild(createPointLi("Ce service se plie théoriquement aux normes RGPD fondamentales pour les résidents européens.", true));
-
-            resBadList.innerHTML = '';
-            resBadList.appendChild(createPointLi("Partage possible de vos métadonnées de connexion à des fins d'analyse interne.", false));
-            resBadList.appendChild(createPointLi("Pas de chiffrement de bout en bout par défaut pour les contenus stockés en ligne.", false));
-
-            resAiReco.innerHTML = `Ce service n'est pas encore certifié dans notre base de données physique. D'après notre analyse automatisée, il semble adopter une posture moyenne (Note : <strong>C</strong>). Restez vigilant lors de l'enregistrement d'informations hautement confidentielles.`;
-        }
-
-        function createPointLi(text, isGood) {
-            const li = document.createElement('li');
-            const svgIcon = isGood
-                ? `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`
-                : `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
-            li.innerHTML = `${svgIcon} <span>${text}</span>`;
+        const $ = id => document.getElementById(id);
+        const input = $("search-input"), auto = $("auto"), results = $("results"), empty = $("empty"), quick = $("quick");
+        function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c])) }
+        function item(text, good) {
+            const li = document.createElement("li");
+            li.innerHTML = (good ? '<svg class="icon good-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>' : '<svg class="icon bad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 4h.01M5.2 19h13c1.5 0 2.4-1.6 1.65-2.9L13.65 4.2a1.9 1.9 0 0 0-3.3 0L3.55 16.1C2.8 17.4 3.7 19 5.2 19Z"/></svg>') + '<span>' + esc(text) + '</span>';
             return li;
         }
+        function toast(msg) { $("toast").textContent = msg; $("toast").classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").classList.remove("show"), 2200) }
+        function renderQuick() {
+            Object.entries(db).forEach(([key, a]) => {
+                const b = document.createElement("button"); b.className = "quick-card"; b.type = "button";
+                b.innerHTML = '<div class="quick-top"><h3>' + esc(a.name) + '</h3><span class="pill ' + a.score + '">Score ' + a.score + '</span></div><p>' + esc(a.meta) + '</p>';
+                b.onclick = () => { input.value = a.name; render(key) }; quick.appendChild(b);
+            });
+        }
+        function suggestions() {
+            const v = input.value.toLowerCase().trim(); auto.innerHTML = "";
+            if (!v) { auto.classList.remove("open"); return }
+            const keys = Object.keys(db).filter(k => k.includes(v) || db[k].name.toLowerCase().includes(v));
+            if (!keys.length) { auto.classList.remove("open"); return }
+            keys.forEach(k => {
+                const a = db[k], b = document.createElement("button"); b.className = "suggestion"; b.type = "button"; b.setAttribute("role", "option");
+                b.innerHTML = '<span><strong>' + esc(a.name) + '</strong><small>Fiche enregistrée dans la base</small></span><span class="pill ' + a.score + '">Score ' + a.score + '</span>';
+                b.onclick = () => { input.value = a.name; auto.classList.remove("open"); render(k) }; auto.appendChild(b);
+            });
+            auto.classList.add("open");
+        }
+        function render(k) {
+            const a = db[k]; if (!a) return;
+            empty.classList.remove("visible"); results.classList.add("visible");
+            $("result-name").textContent = a.name; $("result-meta").textContent = a.meta;
+            $("badge").className = "badge " + a.score; $("score").textContent = a.score;
+            $("good").replaceChildren(...a.good.map(x => item(x, true))); $("bad").replaceChildren(...a.bad.map(x => item(x, false)));
+            $("summary").textContent = a.summary; $("source").href = a.source;
+            requestAnimationFrame(() => results.scrollIntoView({ behavior: "smooth", block: "start" }));
+        }
+        function search() {
+            const v = input.value.toLowerCase().trim(); auto.classList.remove("open");
+            if (!v) { toast("Entrez le nom d'un service."); input.focus(); return }
+            const k = Object.keys(db).find(k => k === v || db[k].name.toLowerCase() === v);
+            if (k) render(k); else { results.classList.remove("visible"); empty.classList.add("visible"); empty.scrollIntoView({ behavior: "smooth", block: "start" }) }
+        }
+        input.addEventListener("input", suggestions); input.addEventListener("keydown", e => { if (e.key === "Enter") search(); if (e.key === "Escape") auto.classList.remove("open") });
+        $("btn-search").onclick = search; document.addEventListener("click", e => { if (!e.target.closest(".search-card")) auto.classList.remove("open") });
+        $("focus-search").onclick = () => { input.focus(); input.scrollIntoView({ behavior: "smooth", block: "center" }) };
+        $("show-examples").onclick = () => $("examples").scrollIntoView({ behavior: "smooth", block: "center" });
+        $("clear").onclick = () => { input.value = ""; empty.classList.remove("visible"); results.classList.remove("visible"); input.focus() };
+        $("top").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+        renderQuick();
     </script>
 </body>
 
